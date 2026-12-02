@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 318" role="img" aria-label="Каркас куба: восемь вершин и двенадцать рёбер">
+ <rect x="1" y="1" width="838" height="316" rx="12" fill="#f8fafc" stroke="#cad5df"/>
+ <text x="25" y="32" font-size="20" font-family="DejaVu Sans,Arial,sans-serif" font-weight="bold" fill="#203650">Куб: вершины и рёбра</text>
+ <g transform="translate(23,6)" stroke="#6c94bc" stroke-width="3" fill="none" stroke-linejoin="round">
+   <!-- Back face: 0, 1, 2, 3 -->
+   <path d="M150 240 L290 240 L290 100 L150 100 Z" stroke-dasharray="6 5"/>
+   <!-- Connections -->
+   <path d="M150 240 L105 275 M290 240 L245 275 M290 100 L245 135 M150 100 L105 135"/>
+   <!-- Front face: 4, 5, 6, 7 -->
+   <path d="M105 275 L245 275 L245 135 L105 135 Z" stroke="#255b91" stroke-width="4"/>
+ </g>
+ <g fill="#154c82" stroke="#fff" stroke-width="1.5">
+  <circle cx="173" cy="246" r="6"/><circle cx="313" cy="246" r="6"/><circle cx="313" cy="106" r="6"/><circle cx="173" cy="106" r="6"/>
+  <circle cx="128" cy="281" r="6"/><circle cx="268" cy="281" r="6"/><circle cx="268" cy="141" r="6"/><circle cx="128" cy="141" r="6"/>
+ </g>
+ <g font-family="DejaVu Sans,Arial,sans-serif" font-size="17" font-weight="bold" fill="#1c4169">
+   <text x="157" y="259">0</text><text x="319" y="259">1</text><text x="319" y="99">2</text><text x="157" y="98">3</text>
+   <text x="110" y="306">4</text><text x="274" y="306">5</text><text x="292" y="145">6</text><text x="111" y="133">7</text>
+ </g>
+ <g font-family="DejaVu Sans,Arial,sans-serif" fill="#334155">
+  <text x="410" y="91" font-size="18" font-weight="bold">8 вершин (0–7)</text>
+  <text x="410" y="125" font-size="17">12 рёбер: пары индексов</text>
+  <text x="410" y="174" font-size="16">Пример: (0, 1) — нижнее</text>
+  <text x="410" y="199" font-size="16">ребро дальней грани.</text>
+  <text x="410" y="245" font-size="16" fill="#53708c">Рёбра не содержат координат.</text>
+  <text x="410" y="270" font-size="16" fill="#53708c">Они ссылаются на vertices.</text>
+ </g>
+</svg>
