@@ -7,7 +7,7 @@ class App:
     def __init__(self):
         pygame.init()
         self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
-        pygame.display.set_caption('3D Geometry Viewer')
+        pygame.display.set_caption('Просмотр 3D-геометрии — практическая работа №6')
         self.clock = pygame.time.Clock()
         self.renderer = Renderer(self.screen)
         self.running = True
@@ -15,13 +15,14 @@ class App:
         self.reset()
 
     def reset(self):
+        """Возвращает модель и камеру к исходным параметрам."""
         # Начальные настройки модели и орбитальной камеры.
         self.name, self.mode = 'Cube', 'Perspective'
         self.yaw, self.pitch, self.radius, self.angle = 35.0, 25.0, 7.0, 0.0
         self.dragging = False
 
     def handle_events(self):
-        # Обрабатываем закрытие окна, переключения и управление камерой.
+        """Обрабатывает события окна, клавиатуры и мыши."""
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
@@ -45,11 +46,12 @@ class App:
                 self.radius = max(MIN_RADIUS, min(MAX_RADIUS, self.radius - event.y * 0.5))
 
     def update(self, dt):
-        # A и D вращают модель; dt задаёт одинаковую скорость при разном FPS.
+        """Обновляет угол модели с учётом времени с предыдущего кадра."""
         keys = pygame.key.get_pressed()
         self.angle = (self.angle + (keys[pygame.K_d] - keys[pygame.K_a]) * 75 * dt) % 360
 
     def run(self):
+        """Запускает основной цикл обработки событий и отрисовки."""
         try:
             while self.running:
                 # Ограничиваем большой скачок времени после задержки окна.
@@ -58,7 +60,6 @@ class App:
                 self.update(dt)
                 self.renderer.draw(MODELS[self.name], self.name, self.mode, self.yaw, self.pitch, self.radius, self.angle, self.clock.get_fps())
         finally:
-            # Освобождаем ресурсы Pygame даже при ошибке в основном цикле.
             pygame.quit()
 
 if __name__ == '__main__':
