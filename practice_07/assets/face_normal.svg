@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="365" viewBox="0 0 1020 365" role="img" aria-label="Треугольная грань с нормалью, направлением к камере и источнику света">
+ <rect width="1020" height="365" rx="18" fill="#f5f8fc"/>
+ <text x="38" y="44" font-size="23" font-weight="bold" fill="#243c59" font-family="Arial,sans-serif">Треугольник: нормаль, камера и свет</text>
+ <polygon points="130,271 424,279 299,152" fill="#88b3df" fill-opacity=".65" stroke="#356c9e" stroke-width="3"/>
+ <circle cx="130" cy="271" r="6" fill="#245b91"/><circle cx="424" cy="279" r="6" fill="#245b91"/><circle cx="299" cy="152" r="6" fill="#245b91"/>
+ <text x="105" y="294" font-size="20" font-family="Arial,sans-serif" fill="#203851">A</text><text x="432" y="290" font-size="20" font-family="Arial,sans-serif" fill="#203851">B</text><text x="307" y="141" font-size="20" font-family="Arial,sans-serif" fill="#203851">C</text>
+ <circle cx="284" cy="234" r="6" fill="#1a678c"/>
+ <path d="M284 234 L309 86" stroke="#167b71" stroke-width="5" stroke-linecap="round"/><path d="M298 101 L309 86 L316 104" fill="none" stroke="#167b71" stroke-width="5" stroke-linejoin="round"/>
+ <text x="330" y="104" font-size="18" font-family="Arial,sans-serif" fill="#167b71">normal = (B - A) × (C - A)</text>
+ <path d="M284 234 L490 133" stroke="#c7752f" stroke-width="4"/><path d="M472 131 L490 133 L479 147" fill="none" stroke="#c7752f" stroke-width="4" stroke-linejoin="round"/>
+ <text x="504" y="136" font-size="18" font-family="Arial,sans-serif" fill="#995d2a">к камере</text>
+ <path d="M284 234 L481 42" stroke="#c1a51f" stroke-width="4"/><path d="M465 51 L481 42 L476 60" fill="none" stroke="#c1a51f" stroke-width="4" stroke-linejoin="round"/>
+ <circle cx="485" cy="36" r="15" fill="#f4cd47" stroke="#ccac2c" stroke-width="2"/>
+ <text x="505" y="44" font-size="18" font-family="Arial,sans-serif" fill="#987820">к свету</text>
+ <rect x="641" y="90" width="339" height="232" rx="14" fill="white" stroke="#d3e0eb"/>
+ <g font-family="Arial,sans-serif" fill="#30455a">
+  <text x="664" y="129" font-size="18" font-weight="bold">Видимость</text>
+  <text x="664" y="160" font-size="17">normal · to_camera &gt; 0</text>
+  <text x="664" y="188" font-size="16">→ передняя сторона видима</text>
+  <text x="664" y="235" font-size="18" font-weight="bold">Яркость</text>
+  <text x="664" y="264" font-size="17">normal · to_light</text>
+  <text x="664" y="291" font-size="16">→ больше значение — ярче</text>
+ </g>
+</svg>

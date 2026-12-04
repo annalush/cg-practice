@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="275" viewBox="0 0 1100 275" role="img" aria-label="Этапы построения закрашенного 3D-изображения">
+  <rect width="1100" height="275" rx="18" fill="#f4f7fb"/>
+  <text x="36" y="44" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#243c59">Как 3D-модель попадает в окно PyGame</text>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <rect x="28" y="87" width="218" height="127" rx="13" fill="#e4ecf6" stroke="#9bb3d3" stroke-width="2"/>
+    <text x="137" y="119" font-size="20" font-weight="bold" fill="#203d60">3D-модель</text>
+    <text x="137" y="148" font-size="17" fill="#40546d">вершины (x, y, z)</text>
+    <text x="137" y="176" font-size="17" fill="#40546d">грани (i, j, k)</text>
+
+    <rect x="310" y="87" width="211" height="127" rx="13" fill="#e6f3f0" stroke="#9cc9c2" stroke-width="2"/>
+    <text x="416" y="119" font-size="20" font-weight="bold" fill="#205d57">Камера</text>
+    <text x="416" y="148" font-size="17" fill="#40546d">глубина, проекция</text>
+    <text x="416" y="176" font-size="17" fill="#40546d">точки (u, v)</text>
+
+    <rect x="583" y="87" width="211" height="127" rx="13" fill="#fbf0df" stroke="#e9c99d" stroke-width="2"/>
+    <text x="688" y="119" font-size="20" font-weight="bold" fill="#815628">Видимость</text>
+    <text x="688" y="148" font-size="17" fill="#40546d">нормаль, свет</text>
+    <text x="688" y="176" font-size="17" fill="#40546d">сортировка</text>
+
+    <rect x="855" y="87" width="216" height="127" rx="13" fill="#e7ecfb" stroke="#9caddd" stroke-width="2"/>
+    <text x="963" y="119" font-size="20" font-weight="bold" fill="#354d87">Отрисовка</text>
+    <text x="963" y="148" font-size="16" fill="#40546d">pygame.draw</text>
+    <text x="963" y="175" font-size="16" fill="#40546d">.polygon(...)</text>
+  </g>
+  <g fill="none" stroke="#50718c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M250 150 H305"/><path d="M297 143 L305 150 L297 157"/>
+    <path d="M525 150 H578"/><path d="M570 143 L578 150 L570 157"/>
+    <path d="M798 150 H850"/><path d="M842 143 L850 150 L842 157"/>
+  </g>
+  <text x="33" y="249" font-family="Arial,sans-serif" font-size="16" fill="#5b6e81">PyGame закрашивает уже спроецированный 2D-треугольник; координаты и цвет вычисляются на Python.</text>
+</svg>

@@ -1,7 +1,7 @@
 import numpy as np
 
 def camera_coordinates(points, yaw, pitch, radius):
-    """Orbit camera looking at the origin; return right, up, positive depth."""
+    """Переводит точки в координаты орбитальной камеры: вправо, вверх и в глубину."""
     if not np.isfinite([yaw, pitch, radius]).all() or radius <= 0:
         raise ValueError("Camera parameters must be finite and radius positive")
     # Углы задают положение камеры на сфере вокруг начала координат.

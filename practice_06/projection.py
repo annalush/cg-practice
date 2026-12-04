@@ -1,11 +1,10 @@
 ﻿import numpy as np
 
 def project(points, center, mode, scale=180.0, near=0.1):
-    """Project camera coordinates; invalid points are NaN and must not be drawn."""
+    """Проецирует точки на экран; недопустимые точки помечает значением NaN."""
     if mode not in ("Orthographic", "Perspective") or scale <= 0 or near <= 0:
         raise ValueError("Invalid projection parameters")
     points = np.asarray(points, dtype=float)
-    # Глубина должна быть положительной и находиться дальше ближней плоскости.
     # Отбрасываем точки за ближней плоскостью до деления на глубину.
     valid = np.isfinite(points).all(axis=1) & (points[:, 2] > near)
     # NaN помечает точки, которые отрисовщик должен пропустить.

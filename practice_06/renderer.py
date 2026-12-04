@@ -8,11 +8,12 @@ from transforms3d import rotation_y, transform_vertices
 class Renderer:
     def __init__(self, screen):
         self.screen = screen
-        self.font = pygame.font.Font(None, 25)
-        self.small = pygame.font.Font(None, 21)
-        self.title = pygame.font.Font(None, 30)
+        self.font = pygame.font.SysFont('arial', 21)
+        self.small = pygame.font.SysFont('arial', 17)
+        self.title = pygame.font.SysFont('arial', 23)
 
     def draw(self, model, name, mode, yaw, pitch, radius, angle, fps):
+        """Рисует оси, каркас выбранной модели и панель параметров."""
         self.screen.fill((239, 242, 248))
         pygame.draw.rect(self.screen, (250, 251, 254), VIEW)
         pygame.draw.rect(self.screen, (190, 199, 215), VIEW, 1)
@@ -41,14 +42,16 @@ class Renderer:
         self.screen.set_clip(old_clip)
         # Панель рисуется уже за пределами области трёхмерной сцены.
         x, y = 865, 45
-        lines = [('3D GEOMETRY VIEWER', self.title), ('', self.font),
-                 (f'Object: {name}', self.font), (f'Projection: {mode}', self.font),
-                 (f'Yaw: {yaw:.1f} deg', self.font), (f'Pitch: {pitch:.1f} deg', self.font),
-                 (f'Radius: {radius:.1f}', self.font), (f'Model Y: {angle:.1f} deg', self.font),
-                 (f'FPS: {fps:.0f}', self.font), ('', self.font), ('CONTROLS', self.title),
-                 ('1 / 2: cube / pyramid', self.small), ('Drag left mouse: orbit camera', self.small),
-                 ('Mouse wheel: zoom', self.small), ('A / D: rotate model', self.small),
-                 ('P: change projection', self.small), ('R: reset', self.small), ('Esc: exit', self.small)]
+        object_name = {'Cube': 'Куб', 'Pyramid': 'Пирамида'}[name]
+        projection_name = {'Perspective': 'Перспективная', 'Orthographic': 'Ортографическая'}[mode]
+        lines = [('ПРОСМОТР 3D-МОДЕЛИ', self.title), ('', self.font),
+                 (f'Объект: {object_name}', self.font), (f'Проекция: {projection_name}', self.font),
+                 (f'Азимут: {yaw:.1f}°', self.font), (f'Наклон: {pitch:.1f}°', self.font),
+                 (f'Расстояние: {radius:.1f}', self.font), (f'Поворот Y: {angle:.1f}°', self.font),
+                 (f'FPS: {fps:.0f}', self.font), ('', self.font), ('УПРАВЛЕНИЕ', self.title),
+                 ('1 / 2: куб / пирамида', self.small), ('ЛКМ + движение: камера', self.small),
+                 ('Колесо мыши: расстояние', self.small), ('A / D: поворот модели', self.small),
+                 ('P: сменить проекцию', self.small), ('R: сброс', self.small), ('Esc: выход', self.small)]
         for line, font in lines:
             self.screen.blit(font.render(line, True, (38, 47, 65)), (x, y))
             y += 30 if font != self.small else 25

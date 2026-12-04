@@ -1,4 +1,9 @@
 import unittest
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 import numpy as np
 from geometry import MODELS
 from transforms3d import rotation_y, transform_vertices
@@ -6,6 +11,7 @@ from camera import camera_coordinates
 from projection import project
 
 class MathTests(unittest.TestCase):
+    # Проверяем геометрию, поворот, систему камеры и свойства обеих проекций.
     def test_geometry(self):
         self.assertEqual((len(MODELS["Cube"]["vertices"]), len(MODELS["Cube"]["edges"])), (8,12))
         self.assertEqual((len(MODELS["Pyramid"]["vertices"]), len(MODELS["Pyramid"]["edges"])), (5,8))
